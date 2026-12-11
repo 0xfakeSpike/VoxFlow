@@ -1,0 +1,29 @@
+appId: com.voxflow.desktop
+productName: VoxFlow
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - assets/**/*
+  - package.json
+asarUnpack:
+  - "**/uiohook-napi/**"
+mac:
+  category: public.app-category.productivity
+  icon: assets/icon.png
+  target:
+    - dmg
+    - zip
+  extendInfo:
+    NSMicrophoneUsageDescription: VoxFlow needs microphone access to capture your speech when you trigger voice input.
+    NSAppleEventsUsageDescription: VoxFlow uses System Events to paste polished text into the active input field and detect the frontmost app context.
+    LSUIElement: true
+win:
+  icon: assets/icon.png
+  target:
+    - nsis
+linux:
+  icon: assets/icon.png
+  target:
+    - AppImage
